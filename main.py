@@ -21,6 +21,8 @@ def _entry_ok(line):
     """Small sanity pass on the line before it is written out."""
     if not line:
         return False, "entry is empty"
+    if not line.strip():
+        return False, "entry is only whitespace"
     if line != line.strip():
         return False, "entry has leading or trailing whitespace"
     if "\n" in line or "\r" in line:
